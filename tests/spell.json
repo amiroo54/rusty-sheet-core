@@ -1,28 +1,12 @@
 [
-    {
-        "id": "spell_template",
-        "type": "template",
-        "parameters": ["name", "display_name", "description", "level", "tags"],
-        "body": {
-            "id": "$name",
-            "type": "container",
-            "address": "$name",
-            "rules": [
-                {
-                    "id": "$name_rule",
-                    "type": "rule",
-                    "condition": {"comment": "if the spell tag is present and a spell slot is available"},
-                    "grants": ["$name_spell"]
-                }
-            ],
-            "subcomponents": [
-                {
-                    "id": "$name_spell",
-                    "type": "container",
-                    "address": "spells.$name",
-                    "tags": "$tags"
-                }
-            ]
-        }
-    }
+  {"id": "spell_template", "type": "template", "parameters": ["name", "display_name", "description", "level", "tags"], "body": {"id": "$name", "type": "container", "address": "$name", "display_name": "$display_name", "description": "$description", "level": "$level", "tags": "$tags"}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "dancing_lights", "display_name": "Dancing Lights", "description": "Create up to four torch-sized lights.", "level": 0, "tags": ["bard", "sorcerer", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "prestidigitation", "display_name": "Prestidigitation", "description": "Create a minor magical effect.", "level": 0, "tags": ["bard", "sorcerer", "warlock", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "druidcraft", "display_name": "Druidcraft", "description": "Create a minor natural effect.", "level": 0, "tags": ["druid"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "faerie_fire", "display_name": "Faerie Fire", "description": "Outline creatures and objects in magical light.", "level": 1, "tags": ["bard", "druid"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "detect_magic", "display_name": "Detect Magic", "description": "Sense magic nearby.", "level": 1, "tags": ["bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "longstrider", "display_name": "Longstrider", "description": "Increase a creature's Speed.", "level": 1, "tags": ["bard", "druid", "ranger", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "darkness", "display_name": "Darkness", "description": "Create an area of magical Darkness.", "level": 2, "tags": ["sorcerer", "warlock", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "misty_step", "display_name": "Misty Step", "description": "Teleport a short distance to an unoccupied space you can see.", "level": 2, "tags": ["sorcerer", "warlock", "wizard"]}},
+  {"type": "instance", "template": "spell_template", "params": {"name": "pass_without_trace", "display_name": "Pass without Trace", "description": "Shroud your group from detection.", "level": 2, "tags": ["druid", "ranger"]}}
 ]

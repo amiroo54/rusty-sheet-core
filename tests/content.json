@@ -1,279 +1,70 @@
 [
-    {
-        "id": "elf",
-        "type": "container",
-        "address": "race",
-        "choice_target": "race_choice",
-        "subcomponents": [
-           {
-                "id": "elf_type",
-                "type": "modifier",
-                "address": "type",
-                "op": "set",
-                "value": "humanoid",
-                "target": "type"
-            },
-            {
-                "id": "elf_size",
-                "type": "modifier",
-                "address": "size",
-                "op": "set",
-                "value": "medium",
-                "target": "size"
-            },
-            {
-                "id": "elf_speed",
-                "type": "modifier",
-                "address": "speed",
-                "op": "set",
-                "value": "30",
-                "target": "speed.speed"
-            },
-            {
-                "id": "elf_darkvision",
-                "type": "modifier",
-                "description": "You have Darkvision with a range of 60 feet",
-                "address": "darkvision",
-                "op": "set",
-                "value": "60",
-                "target": "vision.darkvision"
-            },
-            {
-                "id": "elf_elven_lineage",
-                "type": "choice",
-                "description": "You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
-                "address": "lineage",
-                "max_selection": "1"
-            },
-            {
-                "id": "elf_drow",
-                "type": "container",
-                "description": "Drow typically dwell in the Underdark and have been shaped by it. Some drow individuals and societies avoid the Underdark altogether yet carry its magic. In the Eberron setting, for example, drow dwell in rainforests and cyclopean ruins on the continent of Xen'drik.",
-                "address": "drow",
-                "choice_target": "elf_elven_lineage",
-                "subcomponents": [
-                    {
-                        "id": "elf_drow_darkvision",
-                        "type": "modifier",
-                        "description": "The range of your Darkvision increases to 120 feet.",
-                        "adderss": "darkvision",
-                        "op": "set",
-                        "value": "120",
-                        "target": "vision.darkvision"
-                    },
-                    {
-                        "id": "elf_drow_dancing_lights",
-                        "type": "idk, how should we add spells?"
-                    },
-                    {
-                        "id": "elf_drow_fearie_fire",
-                        "type": "this one's harder, we also have to count the level"
-                    },
-                    {
-                        "id": "elf_drow_darkness",
-                        "type": "same as above"
-                    }
-                ]
-            },
-            {
-                "id": "elf_high",
-                "type": "container",
-                "description": "High elves have been infused with the magic of crossings between the Feywild and the Material Plane. On some worlds, high elves refer to themselves by other names. For example, they call themselves sun or moon elves in the Forgotten Realms setting, Silvanesti and Qualinesti in the Dragonlance setting, and Aereni in the Eberron setting.",
-                "address": "high",
-                "choice_target": "elf_elven_lineage",
-                "subcomponents": [
-                    {
-                        "id": "elf_hight_prestidigitation",
-                        "type": "idk, how should we add spells?"
-                    },
-                    {
-                        "id": "elf_high_detect_magic",
-                        "type": "this one's harder, we also have to count the level"
-                    },
-                    {
-                        "id": "elf_high_misty_step",
-                        "type": "same as above"
-                    }
-                ]
-            },
-            {
-                "id": "elf_wood",
-                "type": "container",
-                "description": "Wood elves carry the magic of primeval forests within themselves. They are known by many other names, including wild elves, green elves, and forest elves. Grugach are reclusive wood elves of the Greyhawk setting, while the Kagonesti and the Tairnadal are wood elves of the Dragonlance and Eberron settings, respectively.",
-                "address": "wood",
-                "choice_target": "elf_elven_lineage",
-                "subcomponents": [
-                    {
-                        "id": "elf_wood_speed",
-                        "type": "modifier",
-                        "description": "Your Speed increases to 35 feet.",
-                        "adderss": "speed",
-                        "op": "set",
-                        "value": "35",
-                        "target": "speed.speed"
-                    },
-                    {
-                        "id": "elf_wood_druidcraft",
-                        "type": "idk, how should we add spells?"
-                    },
-                    {
-                        "id": "elf_wood_longstrider",
-                        "type": "this one's harder, we also have to count the level"
-                    },
-                    {
-                        "id": "elf_wood_pass_without_trace",
-                        "type": "same as above"
-                    }
-                ]
-            },
-            {
-                "id": "elf_keen_sense_insight",
-                "type": "modifier",
-                "address": "keen_sense",
-                "op": "set",
-                "value": "true",
-                "target": "abilities.insight.proficiency"
-            },
-            {
-                "id": "elf_keen_sense_perception",
-                "type": "modifier",
-                "address": "keen_sense",
-                "op": "set",
-                "value": "true",
-                "target": "abilities.perception.proficiency"
-            },
-            {
-                "id": "elf_keen_sense_survival",
-                "type": "modifier",
-                "address": "keen_sense",
-                "op": "set",
-                "value": "true",
-                "target": "abilities.survival.proficiency"
-            },
-            {
-                "id": "elf_trance",
-                "type": "string",
-                "address": "trance",
-                "base": " Trance. You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
-            }
-        ]
-    },
-	{
-		"id": "cleric",
-		"type": "container",
-		"address": "cleric",
-		"subcomponents": [
-			{
-				"id": "cleric_spellcastin",
-			   "type": "container"	
-			},
-			{
-				"id": "cleric_divine_order",
-				"type": "choice",
-				"address": "divine_order",
-				"max_selection": 1
-			},
-			{
-				"id": "cleric_protector",
-				"type": "container",
-				"address": "protector",
-				"choice_target": "cleric_divine_order",
-				"subcomponents": []
-			},
-			{
-				"id": "cleric_thaumaturge",
-				"type": "container",
-				"address": "thaumaturge",
-				"choice_target": "cleric_divine_order"
-			},
-			{
-				"id": "cleric_channel_divinity",
-				"type": "container",
-				"address": "channel_divinity",
-				"subcomponents": [
-					{
-						"id": "cleric_divine_spark",
-						"type": "container",
-						"address": "divine_spark",
-						"subcomponents": [
-							{
-								"id": "cleric_divine_spark_damage"
-							},
-							{
-								"id": "cleric_divine_spark_description"
-							}
-						]
-					},
-					{
-						"id": "cleric_turn_undead",
-						"type": "string",
-						"address": "turn_undead"
-                    }
-				]
-			},
-			{
-				"id": "cleric_subclass",
-				"type": "choice",
-				"address": "subclass",
-				"max_selection": 1
-			},
-			{
-				"id": "cleric_sear_undead",
-				"type": "modifier"
-			},
-			{
-				"id": "cleric_blessed_strikes",
-				"type": "choice",
-				"address": "blessed_strikes",
-				"max_selection": 1
-			},
-			{
-				"id": "cleric_divine_strike",
-				"type": "modifier",
-				"addresss": "divine_strike"
-			},
-			{
-				"id": "cleric_potent_spellcasting",
-				"type": "modifier",
-				"address": "potent_spellcasting"
-			},
-			{
-				"id": "cleric_divine_intervention",
-				"type": "container",
-				"address": "divine_intervention"
-			}
-		]
-	},
-	{
-		"id": "cleric_life",
-		"type": "container",
-		"address": "life",
-		"subcomponents": [
-			{
-				"id": "cleric_life_spells",
-				"type": "container",
-				"address": "spells"
-			},
-			{
-				"id": "cleric_life_disciple_of_life",
-				"type": "modifier",
-				"address": "disciple_of_life"
-			},
-			{
-				"id": "cleric_life_preserve_life",
-				"type": "string",
-			  	"address": "channel_divinity.preserve_life"
-			},
-			{
-				"id": "cleric_life_blessed_healer",
-				"type": "string",
-				"address": "blessed_healer"
-			},
-			{
-				"id": "cleric_life_supreme_healing",
-				"type": "string", "comment": "maybe change this later, makes things way more complicated but may worth it",
-				"address": "supreme_healing"
-			}
-		]
-    }
+  {
+    "id": "elf", "type": "container", "address": "race", "choice_target": "race_choice",
+    "subcomponents": [
+      {"id": "elf_type", "type": "modifier", "address": "type", "op": "set", "value": "humanoid", "target": "type"},
+      {"id": "elf_size", "type": "modifier", "address": "size", "op": "set", "value": "medium", "target": "size"},
+      {"id": "elf_speed", "type": "modifier", "address": "speed", "op": "set", "value": 30, "target": "speed.speed"},
+      {"id": "elf_darkvision", "type": "modifier", "address": "darkvision", "op": "set", "value": 60, "target": "vision.darkvision"},
+      {"id": "elf_elven_lineage", "type": "choice", "address": "lineage", "max_selection": 1, "description": "Choose a lineage and Intelligence, Wisdom, or Charisma as its spellcasting ability. Each lineage spell of level 1 or higher is always prepared and can be cast once without a spell slot per Long Rest, or using an appropriate spell slot."},
+      {"id": "elf_spellcasting_ability", "type": "choice", "address": "spellcasting_ability", "max_selection": 1, "options": ["int", "wis", "cha"]},
+      {"id": "elf_drow", "type": "container", "address": "drow", "choice_target": "elf_elven_lineage", "subcomponents": [
+        {"id": "elf_drow_darkvision", "type": "modifier", "address": "darkvision", "op": "set", "value": 120, "target": "vision.darkvision"},
+        {"id": "elf_drow_dancing_lights", "type": "spell_grant", "spell": "dancing_lights", "character_level": 1},
+        {"id": "elf_drow_faerie_fire", "type": "spell_grant", "spell": "faerie_fire", "character_level": 3, "free_casts_per_long_rest": 1},
+        {"id": "elf_drow_darkness", "type": "spell_grant", "spell": "darkness", "character_level": 5, "free_casts_per_long_rest": 1}
+      ]},
+      {"id": "elf_high", "type": "container", "address": "high", "choice_target": "elf_elven_lineage", "subcomponents": [
+        {"id": "elf_high_prestidigitation", "type": "spell_grant", "spell": "prestidigitation", "character_level": 1, "description": "After a Long Rest, you can replace this cantrip with another Wizard cantrip."},
+        {"id": "elf_high_detect_magic", "type": "spell_grant", "spell": "detect_magic", "character_level": 3, "free_casts_per_long_rest": 1},
+        {"id": "elf_high_misty_step", "type": "spell_grant", "spell": "misty_step", "character_level": 5, "free_casts_per_long_rest": 1}
+      ]},
+      {"id": "elf_wood", "type": "container", "address": "wood", "choice_target": "elf_elven_lineage", "subcomponents": [
+        {"id": "elf_wood_speed", "type": "modifier", "address": "speed", "op": "set", "value": 35, "target": "speed.speed"},
+        {"id": "elf_wood_druidcraft", "type": "spell_grant", "spell": "druidcraft", "character_level": 1},
+        {"id": "elf_wood_longstrider", "type": "spell_grant", "spell": "longstrider", "character_level": 3, "free_casts_per_long_rest": 1},
+        {"id": "elf_wood_pass_without_trace", "type": "spell_grant", "spell": "pass_without_trace", "character_level": 5, "free_casts_per_long_rest": 1}
+      ]},
+      {"id": "elf_keen_senses", "type": "choice", "address": "keen_senses", "max_selection": 1, "description": "Choose one skill proficiency: Insight, Perception, or Survival."},
+      {"id": "elf_keen_senses_insight", "type": "modifier", "address": "insight", "choice_target": "elf_keen_senses", "op": "set", "value": 1, "target": "skills.insight.proficiency"},
+      {"id": "elf_keen_senses_perception", "type": "modifier", "address": "perception", "choice_target": "elf_keen_senses", "op": "set", "value": 1, "target": "skills.perception.proficiency"},
+      {"id": "elf_keen_senses_survival", "type": "modifier", "address": "survival", "choice_target": "elf_keen_senses", "op": "set", "value": 1, "target": "skills.survival.proficiency"},
+      {"id": "elf_fey_ancestry", "type": "string", "address": "fey_ancestry", "base": "You have Advantage on saving throws to avoid or end the Charmed condition."},
+      {"id": "elf_trance", "type": "string", "address": "trance", "base": "You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours of conscious trancelike meditation."}
+    ]
+  },
+  {
+    "id": "cleric", "type": "container", "address": "cleric", "choice_target": "class_choice", "hit_die": "d8", "primary_ability": "wis",
+    "saving_throw_proficiencies": ["wis", "cha"], "armor_proficiencies": ["light", "medium", "shields"], "weapon_proficiencies": ["simple"],
+    "skill_choice": {"count": 2, "options": ["history", "insight", "medicine", "persuasion", "religion"]},
+    "subcomponents": [
+      {"id": "cleric_spellcasting", "type": "string", "address": "spellcasting", "class_level": 1, "base": "Wisdom is your spellcasting ability. Prepare Cleric spells and regain expended spell slots on a Long Rest. You can use a Holy Symbol as a Spellcasting Focus."},
+      {"id": "cleric_divine_order", "type": "choice", "address": "divine_order", "class_level": 1, "max_selection": 1},
+      {"id": "cleric_protector", "type": "string", "address": "protector", "choice_target": "cleric_divine_order", "base": "Gain proficiency with Martial weapons and Heavy armor."},
+      {"id": "cleric_thaumaturge", "type": "string", "address": "thaumaturge", "choice_target": "cleric_divine_order", "base": "Learn one extra Cleric cantrip. Add your Wisdom modifier (minimum +1) to Intelligence (Arcana or Religion) checks."},
+      {"id": "cleric_channel_divinity", "type": "resource_pool", "address": "channel_divinity", "class_level": 2, "max_by_class_level": {"2": 2, "6": 3, "18": 4}, "recovery": "Regain one use on a Short Rest and all uses on a Long Rest."},
+      {"id": "cleric_divine_spark", "type": "string", "address": "divine_spark", "class_level": 2, "base": "As a Magic action, expend Channel Divinity and target a creature within 30 feet. Roll d8s equal to the number in the Channel Divinity column and add your Wisdom modifier. Restore that many Hit Points, or deal that much Radiant or Necrotic damage; a Constitution save halves the damage."},
+      {"id": "cleric_turn_undead", "type": "string", "address": "turn_undead", "class_level": 2, "base": "As a Magic action, expend Channel Divinity. Each Undead of your choice within 30 feet that can see or hear you makes a Wisdom save or is Frightened and Incapacitated for 1 minute. It repeats the save after taking damage, ending the effect on a success."},
+      {"id": "cleric_subclass", "type": "choice", "address": "subclass", "class_level": 3, "max_selection": 1},
+      {"id": "cleric_ability_score_improvement", "type": "string", "address": "ability_score_improvement", "class_levels": [4, 8, 12, 16], "base": "Gain the Ability Score Improvement feat or another feat for which you qualify."},
+      {"id": "cleric_sear_undead", "type": "string", "address": "sear_undead", "class_level": 5, "base": "When you use Turn Undead, you can roll d8s equal to your Wisdom modifier (minimum one die) and deal that Radiant damage to each Undead that fails its save."},
+      {"id": "cleric_blessed_strikes", "type": "choice", "address": "blessed_strikes", "class_level": 7, "max_selection": 1},
+      {"id": "cleric_divine_strike", "type": "string", "address": "divine_strike", "choice_target": "cleric_blessed_strikes", "base": "Once on each of your turns, when you hit a creature with an attack roll using a weapon or a cantrip, deal an extra 1d8 Necrotic or Radiant damage."},
+      {"id": "cleric_potent_spellcasting", "type": "string", "address": "potent_spellcasting", "choice_target": "cleric_blessed_strikes", "base": "Add your Wisdom modifier to the damage you deal with any Cleric cantrip."},
+      {"id": "cleric_divine_intervention", "type": "string", "address": "divine_intervention", "class_level": 10, "base": "As a Magic action, cast a Cleric spell of level 5 or lower that doesn't require a Reaction, without a spell slot or Material components. Once used, regain this feature on a Long Rest."},
+      {"id": "cleric_improved_blessed_strikes", "type": "string", "address": "improved_blessed_strikes", "class_level": 14, "base": "Divine Strike deals 2d8 extra damage. With Potent Spellcasting, when you deal damage with a Cleric cantrip, you can give yourself or a creature within 60 feet Temporary Hit Points equal to twice your Wisdom modifier."},
+      {"id": "cleric_epic_boon", "type": "string", "address": "epic_boon", "class_level": 19, "base": "Gain an Epic Boon feat or another feat for which you qualify."},
+      {"id": "cleric_greater_divine_intervention", "type": "string", "address": "greater_divine_intervention", "class_level": 20, "base": "You can choose Wish when using Divine Intervention. If you do, you can't use Divine Intervention again for 2d4 days."}
+    ]
+  },
+  {
+    "id": "cleric_life", "type": "container", "address": "life", "choice_target": "cleric_subclass", "class_level": 3,
+    "subcomponents": [
+      {"id": "cleric_life_spells", "type": "spell_list", "address": "spells", "always_prepared": true, "spells_by_class_level": {"3": ["aid", "bless", "cure_wounds", "lesser_restoration"], "5": ["mass_healing_word", "revivify"], "7": ["aura_of_life", "death_ward"], "9": ["greater_restoration", "mass_cure_wounds"]}},
+      {"id": "cleric_life_disciple_of_life", "type": "string", "address": "disciple_of_life", "class_level": 3, "base": "When a spell you cast with a spell slot restores Hit Points to a creature, it regains additional Hit Points on the turn you cast the spell equal to 2 plus the slot's level."},
+      {"id": "cleric_life_preserve_life", "type": "string", "address": "preserve_life", "class_level": 3, "base": "As a Magic action, expend Channel Divinity and distribute healing equal to five times your Cleric level among Bloodied creatures of your choice within 30 feet. This can't restore a creature above half its Hit Point maximum."},
+      {"id": "cleric_life_blessed_healer", "type": "string", "address": "blessed_healer", "class_level": 6, "base": "When you cast a spell with a spell slot that restores Hit Points to another creature, you regain Hit Points equal to 2 plus the slot's level."},
+      {"id": "cleric_life_supreme_healing", "type": "string", "address": "supreme_healing", "class_level": 17, "base": "When you would roll dice to restore Hit Points with a spell or Channel Divinity, use the highest number possible for each die instead."}
+    ]
+  }
 ]

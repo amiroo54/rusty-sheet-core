@@ -5,7 +5,7 @@
         "name": "character",
         "condition": { "type": "count", "target": "tags.pc"},
         "grants": [
-            "name", "level", "speed", "hp", "ac", "abilities", "saving_throws", "proficiency_bonus", "species_choice", "background_choice", "class_choice"
+            "name", "level", "size", "type", "speed", "hit_points_from_class_levels", "hp", "ac", "abilities", "saving_throws", "skills", "vision", "proficiency_bonus", "race_choice", "background_choice", "class_choice"
         ]
     },
 
@@ -38,22 +38,22 @@
     },
 
     {
+        "id": "hit_points_from_class_levels",
+        "type": "integer",
+        "address": "hit_points_from_class_levels",
+        "description": "Sum the hit points gained from class Hit Dice before Constitution: maximum die at first character level, then the rolled or fixed value for each later class level.",
+        "base": 0
+    },
+
+    {
         "id": "hp",
         "type": "resource_pool",
         "address": "hp",
         "max": {
             "type": "add",
             "operands": [
-                {
-                    "type": "mul",
-                    "operands": [
-                        {"type":"path", "value": "abilities.con.modifier"},
-                        2
-                    ]
-                }, 
-                {
-                    
-                }
+                {"type": "path", "value": "hit_points_from_class_levels"},
+                {"type": "mul", "operands": [{"type": "path", "value": "abilities.con.modifier"}, {"type": "path", "value": "level"}]}
             ]
         
         }
@@ -64,7 +64,7 @@
         "id": "ac",
         "type": "integer",
         "address": "ac",
-        "base": "10"
+        "base": {"type": "add", "operands": [10, {"type": "path", "value": "abilities.dex.modifier"}]}
     },
 
     {
@@ -89,7 +89,7 @@
                         "description": "$description",
                         "address": "modifier",
                         "base": {
-                            "type": "div",
+                            "type": "div", "rounding": "floor",
                             "operands": [{"type": "sub","operands": [{"type":"path", "value": "abilities.$attr.score"}, 10]}, 2]
                         }
                     }
@@ -203,25 +203,21 @@
             },
             {
                 "type": "instance",
-                "id": "str_saving_throw",
                 "template": "saving_throws_template",
                 "params": {"description": "Endure a toxic hazard", "attr": "con"}
             },
             {
                 "type": "instance",
-                "id": "str_saving_throw",
                 "template": "saving_throws_template",
                 "params": {"description": "Recognize an illusion as fake", "attr": "int"}
             },
             {
                 "type": "instance",
-                "id": "str_saving_throw",
                 "template": "saving_throws_template",
                 "params": {"description": "Resist a mental assault", "attr": "wis"}
             },
             {
                 "type": "instance",
-                "id": "str_saving_throw",
                 "template": "saving_throws_template",
                 "params": {"description": "Assert your identity", "attr": "cha"}
             }
@@ -237,7 +233,7 @@
             "type": "add",
             "operands": [
                 {
-                    "type": "div",
+                    "type": "div", "rounding": "floor",
                     "operands": [
                         {
                             "type": "sub",
@@ -279,14 +275,40 @@
                         "operands": [
                             {
                                 "type": "mul",
-                                "operands": [{"type": "path", "target": "skills.$name.proficiency"}, {"type": "path", "target": "proficiency_bonus"}]
+                                "operands": [{"type": "path", "value": "skills.$name.proficiency"}, {"type": "path", "value": "proficiency_bonus"}]
                             },
-                            {"type": "path", "target": "abilities.$attr.modifier"}
+                            {"type": "path", "value": "abilities.$attr.modifier"}
                         ]
                     }
                 }
             ]
         }
+    },
+
+    {
+        "id": "skills",
+        "type": "container",
+        "address": "skills",
+        "subcomponents": [
+            {"type": "instance", "template": "skill_template", "params": {"name": "acrobatics", "description": "Keep your balance and perform stunts", "attr": "dex"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "animal_handling", "description": "Handle animals", "attr": "wis"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "arcana", "description": "Recall magical lore", "attr": "int"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "athletics", "description": "Climb, jump, and swim", "attr": "str"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "deception", "description": "Mislead others", "attr": "cha"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "history", "description": "Recall historical lore", "attr": "int"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "insight", "description": "Discern intentions", "attr": "wis"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "intimidation", "description": "Influence through threats", "attr": "cha"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "investigation", "description": "Find and interpret clues", "attr": "int"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "medicine", "description": "Treat and diagnose creatures", "attr": "wis"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "nature", "description": "Recall knowledge of nature", "attr": "int"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "perception", "description": "Notice your surroundings", "attr": "wis"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "performance", "description": "Entertain an audience", "attr": "cha"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "persuasion", "description": "Influence through reason or charm", "attr": "cha"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "religion", "description": "Recall religious lore", "attr": "int"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "sleight_of_hand", "description": "Perform manual trickery", "attr": "dex"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "stealth", "description": "Avoid detection", "attr": "dex"}},
+            {"type": "instance", "template": "skill_template", "params": {"name": "survival", "description": "Navigate and survive in the wild", "attr": "wis"}}
+        ]
     },
 
     {
@@ -331,7 +353,7 @@
                 "base": {
                     "type": "add",
                     "operands": [
-                        {"type":"path", "value":"skills.perception"}, 10
+                        {"type":"path", "value":"skills.perception.score"}, 10
                     ]
                 }
             }

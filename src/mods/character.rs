@@ -50,14 +50,12 @@ impl Character {
 
     pub fn populate_from_ids(&mut self, data: &Data)
     {
-        let mut classes: Vec<PlayerClass> = Vec::new();
-        for class in &self.classes
+        for class in &mut self.classes
         {
-            classes.push(PlayerClass::new(data.class_list[&class.class_id].clone()));
+            class.class = data.class_list[&class.class_id].clone();
+            class.sub_class = if class.sub_class_id.is_nil() { None } else { Some(class.class.subclasses[&class.sub_class_id].clone()) };
         }
-        self.classes = classes;
-        let race = data.race_list[&self.race_id].clone();
-        self.race = Some(race);
+        self.race = if self.race_id.is_nil() { None } else { Some(data.race_list[&self.race_id].clone()) };
 
         let mut items: Vec<Item> = Vec::new();
         for item_id in &self.item_ids
@@ -70,7 +68,9 @@ impl Character {
     pub fn get_possible_actions(&self) -> Vec<&Action>
     {
         let mut actions: Vec<&Action> = vec![];
-        actions.extend(&self.race.as_ref().unwrap().get_actions());
+        if let Some(race) = &self.race {
+            actions.extend(race.get_actions());
+        }
         for class in &self.classes
         {
             actions.extend(class.get_actions().clone());
