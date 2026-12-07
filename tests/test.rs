@@ -1,25 +1,259 @@
 mod tests {
     use std::{collections::HashMap, env::temp_dir, fs};
-
+    use serde_json::json;
     use rusty_sheet_core::*;
+    use uuid::serde::braced::serialize;
+
+    fn name(name: String)
+    {
+        let json_object = json!({
+            "component_type": "string",
+            "address": "name",
+            "value": name,
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+    fn hp(current: i32) -> Component
+    {
+        let json_object = json!({
+            "component_type": "resource_pool",
+            "address": "hp",
+            "max": "modifiers.con * 2", // This should be lvl * (hit dice average + con modifier + 2 if touch + 2 if dwarf)  
+            "current": current.to_string(), // we'll probably need a component dependancy system like systemd services
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+    fn ac() -> Component
+    {
+        let json_object = json!({
+            "component_type": "integer",
+            "address": "ac",
+            "base": "10",
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+
+    fn skills() -> Component
+    {
+        let json_object = json!({
+            "component_type": "container",
+            "address": "skills",
+            "subcomponents": [
+                {
+                    "component_type": "container",
+                    "address": "skills.insight",
+                    "subcomponents": [
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.insight.profeciency",
+                            "base": "false",
+                        },
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.insight.experties",
+                            "base": "false",
+                        }
+                    ]
+                },
+                {
+                    "component_type": "container",
+                    "address": "skills.perception",
+                    "subcomponents": [
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.perception.profeciency",
+                            "base": "false",
+                        },
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.perception.experties",
+                            "base": "false",
+                        }
+                    ]
+                },
+                {
+                    "component_type": "container",
+                    "address": "skills.survival",
+                    "subcomponents": [
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.survival.profeciency",
+                            "base": "false",
+                        },
+                        {
+                            "component_type": "boolean",
+                            "address": "skills.survival.experties",
+                            "base": "false",
+                        }
+                    ]
+                },
+                
+            ]
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+    fn abilities() -> Component
+    {
+        let json_object = json!({
+            "component_type": "container",
+            "address": "abilities",
+            "subcomponents": [
+                {
+                    "component_type": "integer",
+                    "address": "abilities.str",
+                    "base": "15"
+                },                
+                {
+                    "component_type": "integer",
+                    "address": "abilities.dex",
+                    "base": "8"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "abilities.con",
+                    "base": "14"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "abilities.int",
+                    "base": "10"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "abilities.wis",
+                    "base": "20"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "abilities.cha",
+                    "base": "10"
+                },
+            ]
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+    fn ability_modifiers()
+    {
+        let json_object = json!({
+            "component_type": "container",
+            "address": "modifiers",
+            "subcomponents": [
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.str",
+                    "base": "(abilities.str - 10) / 2"
+                },                
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.dex",
+                    "base": "(abilities.dex - 10) / 2"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.con",
+                    "base": "(abilities.con - 10) / 2"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.int",
+                    "base": "(abilities.int - 10) / 2"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.wis",
+                    "base": "(abilities.wis - 10) / 2"
+                },
+                {
+                    "component_type": "integer",
+                    "address": "modifiers.cha",
+                    "base": "(abilities.cha - 10) / 2"
+                },
+            ]
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
+    fn elf() -> Component 
+    {
+        let json_object = json!({
+            "component_type": "container",
+            "address": "race",
+            "subcomponents": [
+                {
+                    "component_type": "modifier",
+                    "address": "race.speed",
+                    "op": "set",
+                    "value": "30",
+                    "target": "speed"
+                },
+                {
+                    "component_type": "modifier",
+                    "address": "race.features",
+                    "op": "set",
+                    "value": "true",
+                    "target": "abilities.insight.proficiency"
+                },
+                {
+                    "component_type": "modifier",
+                    "address": "race.features",
+                    "op": "set",
+                    "value": "true",
+                    "target": "abilities.perception.proficiency"
+                },
+                                {
+                    "component_type": "modifier",
+                    "address": "race.features",
+                    "op": "set",
+                    "value": "true",
+                    "target": "abilities.survival.proficiency"
+                },
+            ]
+        }).to_string();
+    }
+
+    fn mage_armor()
+    {
+        let json_object = json!({
+            "component_type": "active_effect",
+            "address": "effects.mage_armor",
+            "op": "set",
+            "value": "13 + modifiers.dex"
+        }).to_string();
+        let component = Component::new(json_object);
+        component
+    }
+
     #[test]
     fn test_character_creation() {
-        let race = Race::new("Elf".to_string());
-        let starting_class = Class::new("Fighter".to_string(), Dice::D8, 3);
+        let character: Entity = Box::new(Entity::EntityBuilder()
+                    .component(name("Winston".to_string()))
+                    .component(hp(10)))
+                    .component(ac())
+                    .component(abilities())
+                    .component(elf())
+                    .component(mage_armor())
+                    .build();
         
-        let mut data = Data::new();
-        data.race_list.insert(race.id.clone(), race);
-        data.class_list.insert(starting_class.id.clone(), starting_class);        
+        
+        assert_eq!(character.get_value("name"), "Winston");
 
-        let mut character = Character::new("Winston".to_string());
-        data.get_class_options().apply_option(&mut character, 0);
-        data.get_race_options().apply_option(&mut character, 0);
-        
-        assert_eq!(character.name, "Winston");
-        assert_eq!(character.race.unwrap().name, "Elf");
-        assert_eq!(character.classes[0].class.name, "Fighter");
-        assert_eq!(character.base_stat.strength, 10);
-        assert_eq!(character.base_stat.dexterity, 10);
+        assert_eq!(character.get_value("abilities.survival.proficiency"), true);
+        assert_eq!(character.get_value("abilities.perception.proficiency"), true);
+        assert_eq!(character.get_value("abilities.insight.proficiency"), true);
+
+        assert_eq!(character.get_value("abilities.str"), 15);
+        assert_eq!(character.get_value("modifiers.con"), 2);
     }
 
     #[test]

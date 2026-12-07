@@ -1,0 +1,279 @@
+[
+    {
+        "id": "elf",
+        "type": "container",
+        "address": "race",
+        "choice_target": "race_choice",
+        "subcomponents": [
+           {
+                "id": "elf_type",
+                "type": "modifier",
+                "address": "type",
+                "op": "set",
+                "value": "humanoid",
+                "target": "type"
+            },
+            {
+                "id": "elf_size",
+                "type": "modifier",
+                "address": "size",
+                "op": "set",
+                "value": "medium",
+                "target": "size"
+            },
+            {
+                "id": "elf_speed",
+                "type": "modifier",
+                "address": "speed",
+                "op": "set",
+                "value": "30",
+                "target": "speed.speed"
+            },
+            {
+                "id": "elf_darkvision",
+                "type": "modifier",
+                "description": "You have Darkvision with a range of 60 feet",
+                "address": "darkvision",
+                "op": "set",
+                "value": "60",
+                "target": "vision.darkvision"
+            },
+            {
+                "id": "elf_elven_lineage",
+                "type": "choice",
+                "description": "You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
+                "address": "lineage",
+                "max_selection": "1"
+            },
+            {
+                "id": "elf_drow",
+                "type": "container",
+                "description": "Drow typically dwell in the Underdark and have been shaped by it. Some drow individuals and societies avoid the Underdark altogether yet carry its magic. In the Eberron setting, for example, drow dwell in rainforests and cyclopean ruins on the continent of Xen'drik.",
+                "address": "drow",
+                "choice_target": "elf_elven_lineage",
+                "subcomponents": [
+                    {
+                        "id": "elf_drow_darkvision",
+                        "type": "modifier",
+                        "description": "The range of your Darkvision increases to 120 feet.",
+                        "adderss": "darkvision",
+                        "op": "set",
+                        "value": "120",
+                        "target": "vision.darkvision"
+                    },
+                    {
+                        "id": "elf_drow_dancing_lights",
+                        "type": "idk, how should we add spells?"
+                    },
+                    {
+                        "id": "elf_drow_fearie_fire",
+                        "type": "this one's harder, we also have to count the level"
+                    },
+                    {
+                        "id": "elf_drow_darkness",
+                        "type": "same as above"
+                    }
+                ]
+            },
+            {
+                "id": "elf_high",
+                "type": "container",
+                "description": "High elves have been infused with the magic of crossings between the Feywild and the Material Plane. On some worlds, high elves refer to themselves by other names. For example, they call themselves sun or moon elves in the Forgotten Realms setting, Silvanesti and Qualinesti in the Dragonlance setting, and Aereni in the Eberron setting.",
+                "address": "high",
+                "choice_target": "elf_elven_lineage",
+                "subcomponents": [
+                    {
+                        "id": "elf_hight_prestidigitation",
+                        "type": "idk, how should we add spells?"
+                    },
+                    {
+                        "id": "elf_high_detect_magic",
+                        "type": "this one's harder, we also have to count the level"
+                    },
+                    {
+                        "id": "elf_high_misty_step",
+                        "type": "same as above"
+                    }
+                ]
+            },
+            {
+                "id": "elf_wood",
+                "type": "container",
+                "description": "Wood elves carry the magic of primeval forests within themselves. They are known by many other names, including wild elves, green elves, and forest elves. Grugach are reclusive wood elves of the Greyhawk setting, while the Kagonesti and the Tairnadal are wood elves of the Dragonlance and Eberron settings, respectively.",
+                "address": "wood",
+                "choice_target": "elf_elven_lineage",
+                "subcomponents": [
+                    {
+                        "id": "elf_wood_speed",
+                        "type": "modifier",
+                        "description": "Your Speed increases to 35 feet.",
+                        "adderss": "speed",
+                        "op": "set",
+                        "value": "35",
+                        "target": "speed.speed"
+                    },
+                    {
+                        "id": "elf_wood_druidcraft",
+                        "type": "idk, how should we add spells?"
+                    },
+                    {
+                        "id": "elf_wood_longstrider",
+                        "type": "this one's harder, we also have to count the level"
+                    },
+                    {
+                        "id": "elf_wood_pass_without_trace",
+                        "type": "same as above"
+                    }
+                ]
+            },
+            {
+                "id": "elf_keen_sense_insight",
+                "type": "modifier",
+                "address": "keen_sense",
+                "op": "set",
+                "value": "true",
+                "target": "abilities.insight.proficiency"
+            },
+            {
+                "id": "elf_keen_sense_perception",
+                "type": "modifier",
+                "address": "keen_sense",
+                "op": "set",
+                "value": "true",
+                "target": "abilities.perception.proficiency"
+            },
+            {
+                "id": "elf_keen_sense_survival",
+                "type": "modifier",
+                "address": "keen_sense",
+                "op": "set",
+                "value": "true",
+                "target": "abilities.survival.proficiency"
+            },
+            {
+                "id": "elf_trance",
+                "type": "string",
+                "address": "trance",
+                "base": " Trance. You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
+            }
+        ]
+    },
+	{
+		"id": "cleric",
+		"type": "container",
+		"address": "cleric",
+		"subcomponents": [
+			{
+				"id": "cleric_spellcastin",
+			   "type": "container"	
+			},
+			{
+				"id": "cleric_divine_order",
+				"type": "choice",
+				"address": "divine_order",
+				"max_selection": 1
+			},
+			{
+				"id": "cleric_protector",
+				"type": "container",
+				"address": "protector",
+				"choice_target": "cleric_divine_order",
+				"subcomponents": []
+			},
+			{
+				"id": "cleric_thaumaturge",
+				"type": "container",
+				"address": "thaumaturge",
+				"choice_target": "cleric_divine_order"
+			},
+			{
+				"id": "cleric_channel_divinity",
+				"type": "container",
+				"address": "channel_divinity",
+				"subcomponents": [
+					{
+						"id": "cleric_divine_spark",
+						"type": "container",
+						"address": "divine_spark",
+						"subcomponents": [
+							{
+								"id": "cleric_divine_spark_damage"
+							},
+							{
+								"id": "cleric_divine_spark_description"
+							}
+						]
+					},
+					{
+						"id": "cleric_turn_undead",
+						"type": "string",
+						"address": "turn_undead"
+                    }
+				]
+			},
+			{
+				"id": "cleric_subclass",
+				"type": "choice",
+				"address": "subclass",
+				"max_selection": 1
+			},
+			{
+				"id": "cleric_sear_undead",
+				"type": "modifier"
+			},
+			{
+				"id": "cleric_blessed_strikes",
+				"type": "choice",
+				"address": "blessed_strikes",
+				"max_selection": 1
+			},
+			{
+				"id": "cleric_divine_strike",
+				"type": "modifier",
+				"addresss": "divine_strike"
+			},
+			{
+				"id": "cleric_potent_spellcasting",
+				"type": "modifier",
+				"address": "potent_spellcasting"
+			},
+			{
+				"id": "cleric_divine_intervention",
+				"type": "container",
+				"address": "divine_intervention"
+			}
+		]
+	},
+	{
+		"id": "cleric_life",
+		"type": "container",
+		"address": "life",
+		"subcomponents": [
+			{
+				"id": "cleric_life_spells",
+				"type": "container",
+				"address": "spells"
+			},
+			{
+				"id": "cleric_life_disciple_of_life",
+				"type": "modifier",
+				"address": "disciple_of_life"
+			},
+			{
+				"id": "cleric_life_preserve_life",
+				"type": "string",
+			  	"address": "channel_divinity.preserve_life"
+			},
+			{
+				"id": "cleric_life_blessed_healer",
+				"type": "string",
+				"address": "blessed_healer"
+			},
+			{
+				"id": "cleric_life_supreme_healing",
+				"type": "string", "comment": "maybe change this later, makes things way more complicated but may worth it",
+				"address": "supreme_healing"
+			}
+		]
+    }
+]

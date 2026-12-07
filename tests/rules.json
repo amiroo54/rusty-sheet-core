@@ -1,0 +1,410 @@
+[
+    {
+        "id": "character",
+        "type": "rule",
+        "name": "character",
+        "condition": { "type": "count", "target": "tags.pc"},
+        "grants": [
+            "name", "level", "speed", "hp", "ac", "abilities", "saving_throws", "proficiency_bonus", "species_choice", "background_choice", "class_choice"
+        ]
+    },
+
+    {
+        "id": "name",
+        "type": "string",
+        "address": "name",
+        "base": ""
+    },
+	
+	{
+		"id": "level",
+		"type": "integer",
+		"address": "level",
+		"base": {"type": "count", "target": "tags.class.*", "comment": "change this to whatever happens to be the rule for tags"}
+	},
+
+    {
+        "id": "size",
+        "type": "string",
+        "address": "size",
+        "base": "medium"
+    },
+
+    {
+        "id": "type",
+        "type": "string",
+        "address": "type",
+        "base": "humanoid"
+    },
+
+    {
+        "id": "hp",
+        "type": "resource_pool",
+        "address": "hp",
+        "max": {
+            "type": "add",
+            "operands": [
+                {
+                    "type": "mul",
+                    "operands": [
+                        {"type":"path", "value": "abilities.con.modifier"},
+                        2
+                    ]
+                }, 
+                {
+                    
+                }
+            ]
+        
+        }
+    },
+
+
+    {
+        "id": "ac",
+        "type": "integer",
+        "address": "ac",
+        "base": "10"
+    },
+
+    {
+        "id": "ability_template",
+        "type": "template",
+        "parameters": ["attr", "description"],
+        "body": {
+                "id": "ability_$attr",
+                "type": "container",
+                "address": "$attr",
+                "subcomponents": [
+                    {
+                        "id": "$attr_score",
+                        "type": "integer",
+                        "description": "$description",
+                        "address": "score",
+                        "base": 10
+                    },
+                    {
+                        "id": "$attr_modifier",
+                        "type": "integer",
+                        "description": "$description",
+                        "address": "modifier",
+                        "base": {
+                            "type": "div",
+                            "operands": [{"type": "sub","operands": [{"type":"path", "value": "abilities.$attr.score"}, 10]}, 2]
+                        }
+                    }
+                ]
+            }
+    },
+    
+    {
+        "id": "abilities",
+        "type": "container",
+        "description": "All creatures—characters and monsters—have six abilities that measure physical and mental characteristics, as shown on the Ability Descriptions table.",
+        "address": "abilities",
+        "subcomponents": [
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "str", "description": "Physical might"}
+            },                
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "dex", "description": "Agility, reflexes, and balance"}
+            },
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "con", "description": "Health and stamina"}
+            },
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "int", "description": "Reasoning and memory"}
+            },
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "wis", "description": "Perceptiveness and mental fortitude"}
+            },
+            {
+                "type": "instance",
+                "template": "ability_template",
+                "params": {"attr": "cha", "description": "Confidence, poise, and charm"}
+            }
+        ]
+    },
+
+   
+    {
+        "id": "saving_throws_template",
+        "type": "template",
+        "parameters": ["description", "attr"],
+        "body": {
+            "id": "$attr_saving_throw",
+            "type": "container",
+            "description": "$description",
+            "address": "$attr",
+            "subcomponents": [
+                    {
+                        "description": "You add your Proficiency Bonus to your saving throw if you have proficiency in that kind of save.",
+                        "type": "boolean",
+                        "address": "proficiency",
+                        "base": "false"
+                    },
+                    {
+                        "description": "Sometimes a D20 Test is modified by Advantage or Disadvantage. Advantage reflects the positive circumstances surrounding a d20 roll.",
+                        "type": "boolean",
+                        "address": "advantage",
+                        "base": "false"
+                    },
+                    {
+                        "description": "Sometimes a D20 Test is modified by Advantage or Disadvantage. Disadvantage reflects negative circumstances surrounding a d20 roll",
+                        "type": "boolean",
+                        "address": "disadvantage",
+                        "base": "false"
+                    },
+                    {
+                        "type": "integer",
+                        "address": "modifier",
+                        "base": {
+                            "type": "add",
+                            "operands": [
+                                {"type":"path", "value": "abilities.$attr.modifier"},
+                                {
+                                    "type":"if",
+                                    "condition": {"type":"path", "value": "saving_throws.$attr.proficiency"},
+                                    "then": {"type":"path", "value":"proficiency_bonus"},
+                                    "else": 0
+                                }
+                            ]
+                        }
+                    }
+                ]
+        }
+    },
+
+    {
+        "id": "saving_throws",
+        "type": "container",
+        "description": "A saving throw—also called a save—represents an attempt to evade or resist a threat, such as a fiery explosion, a blast of poisonous gas, or a spell trying to invade your mind. You don't normally choose to make a save; you must make one because your character or a monster (if you're the DM) is at risk. A save's result is detailed in the effect that caused it.",
+        "address": "saving_throws",
+        "subcomponents": [
+            {
+                "type": "instance",
+                "template": "saving_throws_template",
+                "params": {"description": "Resist direct physical force", "attr": "str"}
+            },
+            {
+                "type": "instance",
+                "template": "saving_throws_template",
+                "params": {"description": "Dodge out of harm's way", "attr": "dex"}
+            },
+            {
+                "type": "instance",
+                "id": "str_saving_throw",
+                "template": "saving_throws_template",
+                "params": {"description": "Endure a toxic hazard", "attr": "con"}
+            },
+            {
+                "type": "instance",
+                "id": "str_saving_throw",
+                "template": "saving_throws_template",
+                "params": {"description": "Recognize an illusion as fake", "attr": "int"}
+            },
+            {
+                "type": "instance",
+                "id": "str_saving_throw",
+                "template": "saving_throws_template",
+                "params": {"description": "Resist a mental assault", "attr": "wis"}
+            },
+            {
+                "type": "instance",
+                "id": "str_saving_throw",
+                "template": "saving_throws_template",
+                "params": {"description": "Assert your identity", "attr": "cha"}
+            }
+        ]
+    },
+
+    {
+        "id": "proficiency_bonus",
+        "type": "integer",
+        "description": "Characters and monsters are good at various things. Some are skilled with many weapons, while others can use only a few. Some are better at understanding people's motives, and others are better at unlocking the secrets of the multiverse. All creatures have a Proficiency Bonus, which reflects the impact that training has on the creature's capabilities.",
+        "address": "proficiency_bonus",
+        "base": {
+            "type": "add",
+            "operands": [
+                {
+                    "type": "div",
+                    "operands": [
+                        {
+                            "type": "sub",
+                            "operands": [
+                                {"type":"path", "value": "level"},
+                                1
+                            ]
+                        },
+                        4
+                    ]   
+                }, 
+                2
+            ]
+        }
+    },
+
+    {
+        "id": "skill_template",
+        "type": "template",
+        "parameters": ["name", "description", "attr"],
+        "body": {
+            "id": "skill_$name",
+            "type": "container",
+            "address": "$name",
+            "description": "$description",
+            "subcomponents": [
+                {
+                    "id": "skill_$name_proficiency",
+                    "type": "integer",
+                    "address": "proficiency",
+                    "base": 0
+                },
+                {
+                    "id": "skill_$name_score",
+                    "type": "integer",
+                    "address": "score",
+                    "base": {
+                        "type": "add",
+                        "operands": [
+                            {
+                                "type": "mul",
+                                "operands": [{"type": "path", "target": "skills.$name.proficiency"}, {"type": "path", "target": "proficiency_bonus"}]
+                            },
+                            {"type": "path", "target": "abilities.$attr.modifier"}
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+
+    {
+        "id": "vision",
+        "type": "container",
+        "description": "",
+        "address": "vision",
+        "subcomponents": [
+            {
+                "id": "vision_darkvision",
+                "type": "integer",
+                "description": "If you have Darkvision, you can see in Dim Light within a specified range as if it were Bright Light and in Darkness within that range as if it were Dim Light. You discern colors in that Darkness only as shades of gray.",
+                "address": "darkvision",
+                "base": 0
+            },
+            {
+                "id": "tremorsense",
+                "type": "integer",
+                "description": "A creature with Tremorsense can pinpoint the location of creatures and moving objects within a specific range, provided that the creature with Tremorsense and anything it is detecting are both in contact with the same surface (such as the ground, a wall, or a ceiling) or the same liquid.\n\nTremorsense can't detect creatures or objects in the air, and it doesn't count as a form of sight.",
+                "address": "tremorsense",
+                "base": 0
+            },
+            {
+                "id": "blindsight",
+                "type": "integer",
+                "description": "If you have Blindsight, you can see within a specific range without relying on physical sight. Within that range, you can see anything that isn't behind Total Cover even if you have the Blinded condition or are in Darkness. Moreover, in that range, you can see something that has the Invisible condition.",
+                "address": "blindsight",
+                "base": 0
+            },
+            {
+                "id": "truesight",
+                "type": "integer",
+                "description": "If you have Truesight, your vision is enhanced within a specified range. Within that range, your vision pierces through the following:\n\nDarkness. You can see in normal and magical Darkness.\n\nInvisibility. You see creatures and objects that have the Invisible condition.\n\nVisual Illusions. Visual illusions appear transparent to you, and you automatically succeed on saving throws against them.\n\nTransformations. You discern the true form of any creature or object you see that has been transformed by magic.\n\nEthereal Plane. You see into the Ethereal Plane.",
+                "address": "truesight",
+                "base": 0
+            },
+            {
+                "id": "passive_perception",
+                "type": "integer",
+                "description": "Passive Perception is a score that reflects a creature's general awareness of its surroundings. The DM uses this score when determining whether a creature notices something without consciously making a Wisdom (Perception) check.",
+                "address": "passive_perception",
+                "base": {
+                    "type": "add",
+                    "operands": [
+                        {"type":"path", "value":"skills.perception"}, 10
+                    ]
+                }
+            }
+
+        ]
+    },
+
+    {
+        "id": "speed",
+        "type": "container",
+        "description": "A creature has a Speed, which is the distance in feet the creature can cover when it moves on its turn.\n\nSpecial Speeds. Some creatures have special speeds, such as a Burrow Speed, Climb Speed, Fly Speed, or Swim Speed, each of which is defined in this glossary. If you have more than one speed, choose which one to use when you move; you can switch between the speeds during your move. Whenever you switch, subtract the distance already moved from the new speed. The result determines how much farther you can move. If the result is 0 or less, you can't use the new speed during the current move. For example, if you have a Speed of 30 and a Fly Speed of 40, you could fly 10 feet, walk 10 feet, and leap into the air to fly 20 feet more.\n\nChanges to Your Speeds. If an effect increases or decreases your Speed for a time, any special speed you have increases or decreases by an equal amount for the same duration. For example, if your Speed is reduced to 0 and you have a Climb Speed, your Climb Speed is also reduced to 0. Similarly, if your Speed is halved and you have a Fly Speed, your Fly Speed is also halved.",
+        "address": "speed",
+        "subcomponents": [
+            {
+                "id": "speed_speed",
+                "type": "integer",
+                "description": "A creature has a Speed, which is the distance in feet the creature can cover when it moves on its turn.",
+                "address": "speed",
+                "base": "30"
+            },
+            {
+                "id": "burrow_speed",
+                "type": "integer",
+                "description": "A creature that has a Burrow Speed can use that speed to move through sand, earth, mud, or ice. The creature can't burrow through solid rock unless the creature has a trait that allows it to do so.",
+                "address": "burrow",
+                "base": "0"
+            },
+            {
+                "id": "climb_speed",
+                "type": "integer",
+                "description": "A Climb Speed can be used in place of Speed to traverse a vertical surface without expending the extra movement normally associated with climbing.",
+                "address": "climb",
+                "base": "0"
+            },
+            {
+                "id": "fly_speed",
+                "type": "integer",
+                "description": "A Fly Speed can be used to travel through the air. While you have a Fly Speed, you can stay aloft until you land, fall, or die.",
+                "address": "fly",
+                "base": "0"
+            },
+            {
+                "id": "swim_speed",
+                "type": "integer",
+                "description": "A Swim Speed can be used to swim without expending the extra movement normally associated with swimming.",
+                "address": "swim",
+                "base": "0"
+            }
+   
+        ]
+    },
+
+    {
+        "id": "race_choice",
+        "type": "choice",
+        "description": "",
+        "address": "race_choice",
+        "max_selection": "1"
+    },
+
+    {
+        "id": "background_choice",
+        "type": "choice",
+        "description": "",
+        "address": "background_choice",
+        "max_selection": "1"
+    },
+
+    {
+        "id": "class_choice",
+        "type": "choice",
+        "description": "",
+        "address": "class_choice",
+        "max_selection": "20"
+    }
+]

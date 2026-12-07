@@ -1,0 +1,28 @@
+[
+    {
+        "id": "spell_template",
+        "type": "template",
+        "parameters": ["name", "display_name", "description", "level", "tags"],
+        "body": {
+            "id": "$name",
+            "type": "container",
+            "address": "$name",
+            "rules": [
+                {
+                    "id": "$name_rule",
+                    "type": "rule",
+                    "condition": {"comment": "if the spell tag is present and a spell slot is available"},
+                    "grants": ["$name_spell"]
+                }
+            ],
+            "subcomponents": [
+                {
+                    "id": "$name_spell",
+                    "type": "container",
+                    "address": "spells.$name",
+                    "tags": "$tags"
+                }
+            ]
+        }
+    }
+]
